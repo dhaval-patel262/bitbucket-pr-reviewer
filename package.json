@@ -1,0 +1,20 @@
+{
+  "name": "bitbucket-pr-reviewer",
+  "version": "1.0.0",
+  "description": "CLI toolkit for reviewing Bitbucket PRs with Claude Code",
+  "type": "module",
+  "scripts": {
+    "review": "tsx src/review-pr.ts",
+    "fetch": "tsx src/fetch-pr.ts",
+    "post": "tsx src/post-comments.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

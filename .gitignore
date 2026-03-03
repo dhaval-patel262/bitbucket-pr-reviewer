@@ -1,0 +1,33 @@
+node_modules/
+dist/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Review output (generated per-run)
+.reviews/
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temporary files
+*.tmp
+*.log
+
+# Generated analysis output
+*-analysis.json
+ANALYSIS_COMPLETE.txt
+README_ANALYSIS.txt
+QUICK_REFERENCE.txt
