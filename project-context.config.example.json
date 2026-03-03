@@ -1,0 +1,11 @@
+[
+  {
+    "name": "MyProduct",
+    "description": "Short description of this product/project group",
+    "projects": [
+      { "repo": "my-frontend", "description": "Frontend web app", "tech": "React/Next.js", "group": "MyProduct" },
+      { "repo": "my-backend", "description": "Backend API service", "tech": "Java/Spring Boot", "group": "MyProduct" },
+      { "repo": "my-gateway", "description": "API gateway", "tech": "Java/Spring Boot", "group": "MyProduct" }
+    ]
+  }
+]

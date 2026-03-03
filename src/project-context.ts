@@ -1,3 +1,5 @@
+import { readFileSync } from "fs";
+import { join } from "path";
 import type { BitbucketClient } from "./bitbucket.js";
 
 interface Project {
@@ -13,29 +15,17 @@ interface ProjectGroup {
   projects: Project[];
 }
 
-const groups: ProjectGroup[] = [
-  {
-    name: "MediBuddy",
-    description: "MediBuddy employee wellness & benefits platform",
-    projects: [
-      { repo: "medibuddy-admin-fe", description: "Admin dashboard for managing MediBuddy platform", tech: "React/Next.js", group: "MediBuddy" },
-      { repo: "medibuddy-employee-fe", description: "Employee-facing portal for wellness & benefits", tech: "React/Next.js", group: "MediBuddy" },
-      { repo: "medibuddy-management", description: "Backend API & business logic for MediBuddy", tech: "Java/Spring Boot", group: "MediBuddy" },
-      { repo: "benevolve-g", description: "API gateway routing requests across MediBuddy services", tech: "Java/Spring Boot", group: "MediBuddy" },
-    ],
-  },
-  {
-    name: "PhonePe",
-    description: "PhonePe employee wellness & benefits platform",
-    projects: [
-      { repo: "phonepe-admin", description: "Admin dashboard for managing PhonePe platform", tech: "React/Next.js", group: "PhonePe" },
-      { repo: "phonepe-employee-fe", description: "Employee-facing portal for PhonePe benefits", tech: "React/Next.js", group: "PhonePe" },
-      { repo: "phonepe-management", description: "Backend API & business logic for PhonePe", tech: "Java/Spring Boot", group: "PhonePe" },
-      { repo: "benevolve-gw", description: "API gateway routing requests across PhonePe services", tech: "Java/Spring Boot", group: "PhonePe" },
-    ],
-  },
-];
+function loadConfig(): ProjectGroup[] {
+  try {
+    const configPath = join(process.cwd(), "project-context.config.json");
+    const raw = readFileSync(configPath, "utf-8");
+    return JSON.parse(raw) as ProjectGroup[];
+  } catch {
+    return [];
+  }
+}
 
+const groups: ProjectGroup[] = loadConfig();
 const allProjects = groups.flatMap((g) => g.projects);
 
 export function getProjectContext(repoSlug: string): string {

@@ -53,6 +53,14 @@ BITBUCKET_USERNAME=your-email@example.com
 BITBUCKET_API_TOKEN=your-api-token-here
 ```
 
+**(Optional)** To enable cross-service context, copy the example config and fill in your project groups:
+
+```bash
+cp project-context.config.example.json project-context.config.json
+```
+
+Edit `project-context.config.json` with your repository mappings (see [Project Context](#project-context) below). This file is gitignored.
+
 Your Bitbucket API token needs these scopes:
 - `read:repository:bitbucket`
 - `read:pullrequest:bitbucket`
@@ -117,7 +125,7 @@ Add a new agent prompt in `.claude/agents/` and register it in `src/prompts.ts`.
 
 ### Project Context
 
-Edit `src/project-context.ts` to add your own project groups and repository mappings for cross-service context.
+Copy `project-context.config.example.json` to `project-context.config.json` and define your project groups. Each group lists its sibling repositories so the reviewer can fetch related code for cross-service context. If the config file is missing, cross-service context is silently skipped.
 
 ## License
 
